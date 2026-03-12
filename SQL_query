@@ -1,0 +1,51 @@
+WITH data_session_start AS
+(SELECT
+user_pseudo_id,
+(SELECT value.int_value FROM unnest(event_params) WHERE
+key='ga_session_id') AS session_id,
+user_pseudo_id ||
+CAST((select value. int_value FROM unnest(event_params)
+WHERE key='ga_session_id') AS string) AS user_session_id,
+regexp_extract(
+(SELECT value. string_value FROM unnest(event_params) WHERE
+key='page_location'), 'googlemerchandisestore.com/([^?|#]+)') AS landing_page,
+geo.country AS country,
+device.category AS device_category,
+device.language AS device_language,
+device.operating_system AS device_operating_system,
+traffic_source.source AS source,
+traffic_source.medium AS medium,
+traffic_source.name AS campaign
+FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*` AS e
+WHERE event_name ='session_start'),
+all_events AS
+(SELECT
+event_name,
+timestamp_micros(event_timestamp) AS event_timestamp,
+user_pseudo_id ||
+CAST((select value. int_value FROM unnest(event_params) WHERE
+key='ga_session_id') AS string) AS user_session_id
+FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*` AS e
+WHERE event_name IN ('session_start', 'view_item', 'add_to_cart',
+'begin_checkout', 'add_shipping_info', 'add_payment_info', 'purchase')
+)
+SELECT
+user_pseudo_id,
+session_id,
+d.user_session_id,
+landing_page,
+country,
+device_category,
+device_language,
+device_operating_system,
+source,
+medium,
+campaign,
+event_name,
+event_timestamp
+FROM data_session_start AS d
+LEFT JOIN
+all_events AS a
+ON d.user_session_id=a.user_session_id
+ORDER BY 1
+;
