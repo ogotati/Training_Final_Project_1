@@ -2,6 +2,11 @@
 
 https://public.tableau.com/views/Final_project_1_17707623313550/Final_project_1?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link
 
+<img width="1355" height="773" alt="image" src="https://github.com/user-attachments/assets/c830c13d-a591-45a8-a033-dc62ce17f9f6" />
+
+<img width="1351" height="780" alt="image" src="https://github.com/user-attachments/assets/16723ac1-61ad-44be-b978-09925d42204c" />
+
+
 # Tools: 
 Google Analytics 4 public dataset on the BigQuery platform using SQL queries, Tableau Public.
 
